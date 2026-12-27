@@ -1,0 +1,329 @@
+﻿Quarterly E-Commerce Orders Export (CONFIDENTIAL),,,,,,,,,
+Generated: 2026-01-15  |  Source: Storefront ERP,,,,,,,,,
+,,,,,,,,,
+Order ID,Order Date,Region ,Category,Channel,Revenue,Revenue Target,Cost,Units Sold,Return Rate
+ORD-10001,2025-11-24,North America,Electronics,Email,$238.00,$262.02,$150.58,4,8.5%
+ORD-10002,2025-02-14,Latin America,Electronics,Organic,$117.46,$121.17,$53.70,2,2.3%
+ORD-10003,11/29/2025,Latin America,Apparel,Social,$687.36,$784.13,$450.14,10,1.9%
+ORD-10004,2025-08-05,Asia-Pacific,Home & Kitchen,Paid Search,  $731.25 ,$717.34,$347.37,4,1.4%
+ORD-10005,2025-06-26,Asia-Pacific,Electronics,Social,$386.74,$447.34,$182.26,9,3.1%
+ORD-10006,18-Nov-2025,Asia-Pacific,Apparel,Organic,$133.09,$147.99,$95.29,1,8.2%
+ORD-10007,2025-02-21,Latin America,Home & Kitchen,Social,"$1,783.44","$1,656.45",$973.62,11,6.5%
+ORD-10008,2025-12-26,North America,Apparel,Paid Search,  $298.98 ,$287.32,$209.24,3,6.7%
+ORD-10009,04/23/2025,Asia-Pacific,Electronics,Paid Search,$157.25,$157.30,$73.57,1,8.7%
+ORD-10010,2025-10-18,Asia-Pacific,Apparel,Social,"$1,194.39","$1,281.41",$583.55,7,1.8%
+ORD-10011,2025-10-15, Asia-Pacific  ,Beauty,Social,$353.08,$416.37,$207.46,6,1.3%
+ORD-10012,25-Jan-2025,North America,Apparel,Paid Search,"  $1,022.15 ",$918.97,$565.29,11,9.5%
+ORD-10013,2025-09-28,Asia-Pacific,Electronics,Organic,"$1,877.09","$2,074.68","$1,234.23",11,3.6%
+ORD-10014,2025-05-31,Latin America,Apparel,Social,$182.24,$208.26,$94.97,1,5.0%
+ORD-10015,04/02/2025,North America,Home & Kitchen,Paid Search,$254.45,$236.25,(180.01),3,8.8%
+ORD-10016,2025-01-01,Asia-Pacific,Beauty,Organic,  $356.18 ,$407.33,$240.26,2,3.3%
+ORD-10017,2025-01-30,Europe,Electronics,Organic,"$1,243.76","$1,120.33",$815.11,12,7.4%
+ORD-10018,07-Mar-2025,Latin America,Apparel,Email,"$1,517.12","$1,527.65",$769.46,9,5.4%
+ORD-10019,2025-12-20,Europe,Home & Kitchen,Social,"$1,442.97","$1,459.46",$850.99,11,N/A
+ORD-10020,2025-04-26,North America,Home & Kitchen,Organic,"  $1,150.59 ","$1,215.64",$520.00,10,6.9%
+ORD-10021,01/31/2025,Europe,Electronics,Organic,$203.42,$193.53,$128.28,6,2.4%
+ORD-10022,2025-03-09, Latin America  ,Apparel,Social,$377.92,$343.56,$214.05,7,4.3%
+ORD-10023,2025-08-28,North America,Electronics,Organic,"$1,010.38","$1,131.81",$484.48,7,2.2%
+ORD-10024,02-Oct-2025,Latin America,Apparel,Social,  $206.39 ,$197.09,$144.32,3,4.5%
+ORD-10025,2025-10-09,North America,Electronics,Organic,$355.26,$403.08,$175.82,2,4.9%
+ORD-10025,2025-10-09,North America,Electronics,Organic,$355.26,$403.08,$175.82,2,4.9%
+ORD-10026,2025-04-20,Latin America,Electronics,Paid Search,$156.53,$156.08,$109.60,7,7.6%
+ORD-10027,05/27/2025,Latin America,Beauty,Paid Search,$287.39,$336.42,$174.27,4,5.4%
+ORD-10028,2025-06-10,North America,Electronics,Social,"  $1,588.11 ","$1,650.58",$739.04,9,5.1%
+ORD-10029,2025-04-06,North America,Electronics,Paid Search,$294.99,$338.38,$152.36,7,5.9%
+ORD-10030,14-Nov-2025,North America,Beauty,Email,$281.58,$308.29,(144.86),5,4.1%
+ORD-10031,2025-12-10,Asia-Pacific,Beauty,Email,$47.13,$50.26,$28.37,2,1.4%
+ORD-10032,2025-10-03,Europe,Home & Kitchen,Paid Search,"  $1,019.91 ","$1,166.55",$560.72,6,1.9%
+ORD-10033,10/06/2025, Asia-Pacific  ,Electronics,Email,$433.43,$495.60,$225.99,11,8.5%
+ORD-10034,2025-10-11,Europe,Home & Kitchen,Email,$573.86,$564.03,$364.76,10,8.2%
+ORD-10035,2025-09-16,Latin America,Home & Kitchen,Organic,$257.12,$290.24,$118.76,2,3.5%
+ORD-10036,08-Mar-2025,Asia-Pacific,Apparel,Social,"  $1,264.97 ","$1,326.03",$607.45,9,9.0%
+ORD-10037,2025-12-20,Europe,Electronics,Email,"$1,148.24","$1,158.50",$529.68,10,3.8%
+ORD-10038,2025-01-21,Asia-Pacific,Apparel,Paid Search,$431.96,$481.22,$297.50,11,N/A
+ORD-10039,11/14/2025,Europe,Apparel,Paid Search,$510.23,$452.80,$331.07,3,3.5%
+ORD-10040,2025-07-30,Europe,Home & Kitchen,Paid Search,  $481.92 ,$550.18,$328.58,12,2.5%
+ORD-10041,2025-08-24,Asia-Pacific,Home & Kitchen,Paid Search,$103.90,$97.45,$55.96,4,8.3%
+ORD-10042,23-May-2025,Asia-Pacific,Beauty,Email,$41.38,$48.46,$20.62,1,9.2%
+ORD-10043,2025-05-16,North America,Electronics,Social,$866.37,$843.93,$531.67,6,5.1%
+ORD-10044,2025-07-17, Europe  ,Home & Kitchen,Organic,"  $1,143.09 ","$1,184.21",$763.31,12,6.7%
+ORD-10045,12/10/2025,Europe,Home & Kitchen,Social,$362.82,$419.50,(224.31),2,6.5%
+ORD-10046,2025-03-05,Asia-Pacific,Home & Kitchen,Social,$537.62,$520.79,$260.41,6,4.3%
+ORD-10047,2025-07-14,Europe,Home & Kitchen,Social,"$1,458.59","$1,416.53",$739.14,9,7.6%
+ORD-10048,07-Nov-2025,Asia-Pacific,Beauty,Social,"  $1,084.04 ","$1,120.20",$720.14,8,9.1%
+ORD-10049,2025-03-28,North America,Home & Kitchen,Email,$318.99,$352.59,$201.49,2,2.5%
+ORD-10050,2025-04-12,Europe,Electronics,Organic,$749.21,$796.70,$492.60,4,4.6%
+ORD-10051,11/19/2025,Europe,Beauty,Social,$440.93,$474.80,$199.08,7,7.3%
+ORD-10052,2025-02-24,Latin America,Apparel,Paid Search,"  $1,308.20 ","$1,170.92",$676.71,12,8.1%
+ORD-10053,2025-08-22,Europe,Beauty,Email,$999.40,"$1,095.12",$585.94,8,8.0%
+ORD-10054,08-Oct-2025,Latin America,Apparel,Social,$524.35,$500.32,$326.23,8,7.4%
+ORD-10055,2025-09-24, Latin America  ,Apparel,Email,$280.14,$270.54,$146.61,8,3.4%
+ORD-10056,2025-10-04,North America,Apparel,Paid Search,  $345.40 ,$319.79,$175.38,4,4.2%
+ORD-10057,06/19/2025,Latin America,Beauty,Organic,$647.70,$645.66,$426.09,4,N/A
+ORD-10058,2025-01-11,Latin America,Beauty,Organic,$433.00,$431.70,$299.09,6,8.0%
+ORD-10059,2025-10-03,Europe,Beauty,Paid Search,$476.10,$423.11,$257.45,5,6.6%
+ORD-10060,27-Jul-2025,Europe,Beauty,Paid Search,"  $1,117.33 ","$1,287.25",(681.36),10,6.5%
+ORD-10061,2025-02-12,Latin America,Apparel,Social,$91.34,$90.77,$46.32,3,3.4%
+ORD-10062,2025-07-14,Asia-Pacific,Beauty,Email,$202.02,$223.17,$93.75,2,9.1%
+ORD-10063,04/25/2025,North America,Electronics,Organic,$221.97,$196.69,$109.02,4,1.6%
+ORD-10064,2025-12-09,North America,Apparel,Social,  $780.59 ,$773.31,$478.96,12,9.2%
+ORD-10065,2025-02-28,Europe,Home & Kitchen,Organic,$263.14,$256.19,$166.54,10,9.1%
+ORD-10066,23-Jul-2025, Europe  ,Electronics,Paid Search,$278.26,$270.04,$176.63,2,7.7%
+ORD-10067,2025-10-17,North America,Home & Kitchen,Social,$926.81,$956.27,$502.45,11,8.1%
+ORD-10068,2025-09-08,North America,Beauty,Email,"  $1,889.63 ","$1,923.50",$928.39,11,2.1%
+ORD-10069,09/25/2025,Asia-Pacific,Beauty,Social,"$1,125.06","$1,190.02",$604.18,7,2.7%
+ORD-10070,2025-02-14,Asia-Pacific,Beauty,Paid Search,$941.88,"$1,017.66",$509.39,8,4.9%
+ORD-10071,2025-06-16,Europe,Beauty,Paid Search,$936.22,$919.46,$643.83,6,6.8%
+ORD-10072,22-May-2025,North America,Apparel,Organic,  $571.89 ,$587.09,$374.42,4,6.7%
+ORD-10073,2025-11-27,Latin America,Beauty,Organic,$142.86,$143.05,$73.67,2,6.5%
+ORD-10074,2025-07-08,Latin America,Home & Kitchen,Social,"$1,373.58","$1,353.72",$786.39,12,3.3%
+ORD-10075,04/29/2025,North America,Apparel,Email,$293.61,$342.13,(186.84),2,2.2%
+ORD-10076,2025-09-05,Asia-Pacific,Home & Kitchen,Organic,  $287.08 ,$283.71,$152.62,4,N/A
+ORD-10077,2025-03-06, Asia-Pacific  ,Electronics,Organic,$639.71,$744.13,$398.04,9,7.3%
+ORD-10078,22-Feb-2025,North America,Home & Kitchen,Social,$767.99,$718.31,$356.25,8,9.0%
+ORD-10079,2025-09-02,North America,Electronics,Social,$275.57,$294.54,$128.00,8,1.8%
+ORD-10080,2025-10-16,Asia-Pacific,Electronics,Paid Search,  $231.51 ,$232.63,$141.44,2,6.1%
+ORD-10081,09/25/2025,Latin America,Beauty,Social,$832.54,$979.91,$443.29,5,6.1%
+ORD-10082,2025-11-09,North America,Apparel,Paid Search,$664.76,$616.31,$330.34,5,1.2%
+ORD-10083,2025-01-02,Latin America,Beauty,Social,$137.42,$132.81,$72.33,5,8.2%
+ORD-10084,06-Feb-2025,Europe,Home & Kitchen,Paid Search,  $288.98 ,$273.79,$141.67,7,2.9%
+ORD-10085,2025-03-14,North America,Electronics,Paid Search,$609.84,$687.46,$426.11,5,4.5%
+ORD-10086,2025-08-28,Asia-Pacific,Beauty,Email,"$1,014.45","$1,025.94",$620.31,9,8.5%
+ORD-10087,06/15/2025,Asia-Pacific,Electronics,Organic,$734.40,$830.45,$444.54,4,9.1%
+ORD-10088,2025-12-11, Asia-Pacific  ,Electronics,Paid Search,  $873.49 ,$884.56,$458.67,8,9.5%
+ORD-10089,2025-08-12,Latin America,Electronics,Social,$543.61,$530.74,$259.98,6,1.9%
+ORD-10090,30-Jul-2025,Latin America,Home & Kitchen,Social,$253.49,$229.77,(131.35),9,1.5%
+ORD-10091,2025-07-26,North America,Beauty,Social,$53.51,$52.90,$35.01,1,6.1%
+ORD-10092,2025-01-27,Europe,Home & Kitchen,Paid Search,  $478.02 ,$520.79,$230.78,5,9.3%
+ORD-10093,11/08/2025,Europe,Apparel,Email,$218.68,$219.20,$111.67,9,8.1%
+ORD-10094,2025-02-28,Latin America,Electronics,Paid Search,"$1,429.49","$1,383.12",$915.53,8,4.2%
+ORD-10095,2025-09-05,Latin America,Apparel,Social,$416.70,$390.52,$254.95,9,N/A
+ORD-10096,11-Mar-2025,North America,Home & Kitchen,Social,"  $1,073.72 ","$1,108.42",$721.05,6,3.0%
+ORD-10097,2025-06-02,Latin America,Apparel,Social,$930.32,$911.46,$610.27,9,3.9%
+ORD-10098,2025-06-14,Europe,Apparel,Social,$663.24,$665.38,$355.44,4,4.8%
+ORD-10099,07/15/2025, Latin America  ,Apparel,Social,$43.21,$50.54,$23.32,1,1.4%
+ORD-10100,2025-08-14,North America,Beauty,Organic,  $554.62 ,$632.98,$394.83,12,1.2%
+ORD-10101,2025-05-16,Asia-Pacific,Beauty,Organic,$991.16,"$1,127.74",$547.72,6,3.3%
+ORD-10102,07-Sep-2025,North America,Electronics,Paid Search,"$1,506.77","$1,455.86",$770.59,11,1.3%
+ORD-10103,2025-02-20,North America,Beauty,Paid Search,$867.72,$771.13,$466.47,12,1.0%
+ORD-10104,2025-07-03,Asia-Pacific,Beauty,Paid Search,  $444.94 ,$467.09,$295.43,4,2.0%
+ORD-10105,02/10/2025,Latin America,Apparel,Social,$460.44,$468.89,(238.77),10,2.8%
+ORD-10106,2025-01-05,Latin America,Home & Kitchen,Paid Search,$192.42,$189.28,$117.12,2,6.3%
+ORD-10107,2025-08-06,Asia-Pacific,Beauty,Email,$759.58,$862.88,$363.68,4,3.9%
+ORD-10108,03-Jul-2025,Asia-Pacific,Home & Kitchen,Organic,  $973.45 ,$859.00,$665.42,11,7.5%
+ORD-10109,2025-01-26,Latin America,Home & Kitchen,Paid Search,"$1,567.25","$1,482.15",$785.72,10,2.8%
+ORD-10110,2025-12-04, Europe  ,Electronics,Organic,$772.43,$687.47,$423.69,5,1.7%
+ORD-10110,2025-12-04, Europe  ,Electronics,Organic,$772.43,$687.47,$423.69,5,1.7%
+ORD-10111,06/01/2025,Asia-Pacific,Beauty,Paid Search,$176.81,$184.20,$125.94,4,5.3%
+ORD-10112,2025-05-20,Europe,Home & Kitchen,Social,  $737.11 ,$723.56,$354.62,5,9.2%
+ORD-10113,2025-03-14,Europe,Beauty,Email,$309.67,$273.80,$184.21,2,4.6%
+ORD-10114,11-Dec-2025,Asia-Pacific,Beauty,Email,$270.75,$276.56,$167.13,2,N/A
+ORD-10115,2025-06-17,Europe,Electronics,Social,$873.22,$875.39,$425.90,12,9.0%
+ORD-10116,2025-06-05,Latin America,Electronics,Organic,  $684.24 ,$629.98,$391.72,4,6.5%
+ORD-10117,12/23/2025,Latin America,Apparel,Social,$424.99,$436.38,$238.08,11,9.1%
+ORD-10118,2025-01-17,Asia-Pacific,Apparel,Social,"$1,453.55","$1,652.16",$693.09,8,6.7%
+ORD-10119,2025-10-06,Asia-Pacific,Electronics,Social,$269.44,$246.98,$182.94,5,4.6%
+ORD-10120,06-Dec-2025,Europe,Electronics,Organic,  $377.52 ,$346.48,(227.43),6,1.1%
+ORD-10121,2025-10-11, Europe  ,Apparel,Paid Search,$912.56,"$1,018.96",$557.50,6,3.0%
+ORD-10122,2025-03-16,Europe,Home & Kitchen,Paid Search,$266.12,$236.24,$120.82,2,7.6%
+ORD-10123,05/02/2025,Asia-Pacific,Electronics,Paid Search,$154.02,$169.81,$91.19,5,7.2%
+ORD-10124,2025-09-01,Latin America,Home & Kitchen,Organic,  $853.16 ,$992.76,$393.91,8,7.5%
+ORD-10125,2025-12-04,Asia-Pacific,Beauty,Organic,$189.76,$215.22,$107.23,1,1.5%
+ORD-10126,31-Dec-2025,Latin America,Electronics,Organic,$745.16,$670.42,$390.65,6,6.2%
+ORD-10127,2025-10-08,Asia-Pacific,Beauty,Email,$855.46,$863.21,$568.14,8,1.5%
+ORD-10128,2025-12-02,Europe,Beauty,Social,  $366.08 ,$413.02,$204.15,4,7.1%
+ORD-10129,06/10/2025,Latin America,Home & Kitchen,Email,"$1,093.22","$1,187.29",$631.94,6,1.3%
+ORD-10130,2025-02-13,North America,Beauty,Organic,"$1,753.41","$1,970.01","$1,052.43",12,5.8%
+ORD-10131,2025-10-15,Asia-Pacific,Electronics,Social,"$1,012.60","$1,176.98",$571.30,6,8.7%
+ORD-10132,27-Jan-2025, Asia-Pacific  ,Home & Kitchen,Email,  $238.18 ,$224.80,$149.41,2,2.5%
+ORD-10133,2025-02-25,Asia-Pacific,Home & Kitchen,Organic,$592.24,$664.59,$401.65,5,N/A
+ORD-10134,2025-11-15,North America,Home & Kitchen,Organic,$203.73,$225.88,$142.37,3,3.7%
+ORD-10135,04/03/2025,Europe,Beauty,Organic,$439.45,$514.83,(208.64),3,5.3%
+ORD-10136,2025-07-12,Latin America,Beauty,Email,  $252.51 ,$276.87,$166.59,3,5.6%
+ORD-10137,2025-02-13,North America,Apparel,Paid Search,$303.60,$274.60,$172.94,10,4.3%
+ORD-10138,07-Nov-2025,Latin America,Beauty,Email,$595.32,$544.21,$337.00,4,3.0%
+ORD-10139,2025-12-14,Latin America,Home & Kitchen,Organic,$353.62,$374.77,$159.86,4,3.2%
+ORD-10140,2025-04-19,Europe,Home & Kitchen,Email,  $252.94 ,$260.33,$143.23,6,1.7%
+ORD-10141,09/30/2025,Europe,Home & Kitchen,Organic,"$1,167.43","$1,042.15",$531.25,7,8.8%
+ORD-10142,2025-06-10,Latin America,Beauty,Social,$206.75,$183.23,$111.17,5,7.7%
+ORD-10143,2025-11-13, Latin America  ,Home & Kitchen,Organic,"$1,147.11","$1,093.19",$698.58,7,5.2%
+ORD-10144,22-Jul-2025,Asia-Pacific,Home & Kitchen,Paid Search,  $917.35 ,$828.29,$569.65,6,5.3%
+ORD-10145,2025-04-10,Asia-Pacific,Home & Kitchen,Paid Search,$157.08,$150.29,$78.04,4,1.9%
+ORD-10146,2025-12-02,North America,Apparel,Social,"$1,189.98","$1,318.45",$679.72,8,8.8%
+ORD-10147,10/17/2025,Asia-Pacific,Home & Kitchen,Paid Search,$267.78,$271.17,$142.40,8,3.0%
+ORD-10148,2025-01-29,Asia-Pacific,Electronics,Email,  $783.37 ,$702.74,$528.43,8,1.2%
+ORD-10149,2025-02-16,Latin America,Beauty,Organic,"$1,397.76","$1,469.74",$700.03,8,5.9%
+ORD-10150,14-Sep-2025,Europe,Electronics,Social,$316.48,$358.01,(226.36),2,1.3%
+ORD-10151,2025-11-27,Europe,Electronics,Paid Search,"$1,146.52","$1,160.08",$677.76,12,1.9%
+ORD-10152,2025-07-10,Asia-Pacific,Beauty,Social,  $816.33 ,$731.19,$506.40,6,N/A
+ORD-10153,06/18/2025,North America,Beauty,Email,$717.94,$773.20,$498.76,5,8.4%
+ORD-10154,2025-06-20, North America  ,Apparel,Email,$922.87,"$1,005.51",$512.96,5,5.9%
+ORD-10155,2025-02-13,Asia-Pacific,Beauty,Email,$403.74,$455.70,$262.22,3,6.7%
+ORD-10156,27-Sep-2025,North America,Beauty,Email,  $82.92 ,$77.45,$42.11,1,9.0%
+ORD-10157,2025-09-06,Europe,Apparel,Paid Search,$104.89,$118.87,$50.06,3,7.4%
+ORD-10158,2025-09-27,North America,Home & Kitchen,Paid Search,$852.89,$792.06,$575.24,10,7.4%
+ORD-10159,03/26/2025,Latin America,Electronics,Social,$813.77,$774.11,$463.79,6,3.1%
+ORD-10160,2025-08-18,Europe,Apparel,Email,"  $1,390.94 ","$1,304.99",$880.66,8,5.6%
+ORD-10161,2025-08-14,Latin America,Home & Kitchen,Social,$995.52,"$1,164.64",$667.56,9,7.7%
+ORD-10162,12-Mar-2025,Asia-Pacific,Electronics,Social,$690.98,$629.33,$468.75,6,8.2%
+ORD-10163,2025-05-26,North America,Apparel,Email,"$1,392.73","$1,287.17",$791.23,8,9.0%
+ORD-10164,2025-04-24,Latin America,Home & Kitchen,Organic,  $216.63 ,$223.26,$111.27,7,9.5%
+ORD-10165,07/11/2025, Europe  ,Electronics,Email,$325.96,$350.40,(216.33),2,1.7%
+ORD-10166,2025-05-27,Latin America,Apparel,Social,"$1,003.03","$1,155.25",$456.51,8,2.4%
+ORD-10167,2025-03-18,Latin America,Electronics,Email,$290.37,$259.69,$163.58,4,7.6%
+ORD-10168,23-Aug-2025,North America,Electronics,Social,"  $1,120.57 ","$1,198.55",$678.24,10,7.0%
+ORD-10169,2025-05-30,Latin America,Electronics,Email,$471.49,$441.41,$297.24,4,5.2%
+ORD-10170,2025-07-04,North America,Electronics,Social,$234.51,$233.59,$129.17,8,7.2%
+ORD-10171,07/02/2025,North America,Home & Kitchen,Paid Search,"$1,588.72","$1,447.48",$964.53,12,N/A
+ORD-10172,2025-03-10,North America,Home & Kitchen,Email,  $565.56 ,$629.89,$325.45,11,6.8%
+ORD-10173,2025-11-20,Europe,Apparel,Organic,"$1,828.80","$1,860.45",$967.85,12,0.9%
+ORD-10174,13-Apr-2025,North America,Home & Kitchen,Email,$800.11,$899.82,$462.32,9,0.8%
+ORD-10175,2025-11-28,Europe,Home & Kitchen,Email,$167.45,$164.03,$80.98,1,3.8%
+ORD-10176,2025-07-24, Latin America  ,Beauty,Email,  $316.09 ,$325.34,$221.13,3,5.2%
+ORD-10177,02/12/2025,Latin America,Electronics,Social,"$1,891.76","$1,767.16","$1,001.34",10,1.4%
+ORD-10178,2025-06-17,Asia-Pacific,Home & Kitchen,Social,"$1,425.67","$1,325.86",$812.43,10,4.5%
+ORD-10179,2025-06-30,Latin America,Home & Kitchen,Organic,$269.52,$270.02,$158.62,2,7.2%
+ORD-10180,23-Mar-2025,North America,Apparel,Social,  $43.21 ,$41.08,(26.97),1,3.8%
+ORD-10181,2025-10-18,North America,Apparel,Social,$506.99,$562.21,$306.71,6,5.3%
+ORD-10182,2025-07-23,Asia-Pacific,Home & Kitchen,Paid Search,$52.71,$49.33,$31.09,2,8.7%
+ORD-10183,03/02/2025,Asia-Pacific,Home & Kitchen,Social,$757.56,$731.56,$528.36,4,4.9%
+ORD-10184,2025-03-04,Europe,Electronics,Social,  $518.93 ,$525.95,$245.82,3,6.6%
+ORD-10185,2025-06-13,Asia-Pacific,Electronics,Email,$825.14,$902.33,$577.91,5,6.2%
+ORD-10186,05-Jul-2025,Europe,Electronics,Paid Search,$185.32,$190.55,$101.45,3,5.7%
+ORD-10187,2025-08-28, Europe  ,Electronics,Organic,$444.45,$486.71,$257.44,5,4.2%
+ORD-10188,2025-07-29,North America,Apparel,Email,  $379.06 ,$386.55,$223.53,11,1.7%
+ORD-10189,10/10/2025,Europe,Apparel,Social,"$1,575.00","$1,412.18",$761.55,9,1.9%
+ORD-10190,2025-03-26,Europe,Home & Kitchen,Paid Search,"$1,087.06","$1,125.83",$572.55,6,N/A
+ORD-10191,2025-04-11,Asia-Pacific,Apparel,Email,"$1,116.24","$1,150.59",$553.13,10,9.0%
+ORD-10192,20-Mar-2025,Europe,Home & Kitchen,Organic,  $35.65 ,$41.52,$23.46,1,2.9%
+ORD-10193,2025-04-18,Latin America,Electronics,Social,"$1,250.23","$1,340.96",$664.58,11,2.7%
+ORD-10194,2025-12-17,Latin America,Home & Kitchen,Social,$275.37,$255.38,$154.82,2,4.7%
+ORD-10195,06/24/2025,Europe,Home & Kitchen,Email,"$2,255.86","$2,218.89","(1,257.99)",12,7.3%
+ORD-10196,2025-09-21,North America,Home & Kitchen,Paid Search,  $340.67 ,$345.74,$166.26,8,1.0%
+ORD-10197,2025-07-16,Latin America,Apparel,Paid Search,"$1,073.22","$1,176.61",$537.96,6,1.9%
+ORD-10198,21-Sep-2025, Latin America  ,Beauty,Email,$207.15,$241.03,$121.49,8,9.2%
+ORD-10199,2025-04-21,Asia-Pacific,Electronics,Organic,$525.71,$601.78,$329.44,5,4.7%
+ORD-10200,2025-10-02,North America,Electronics,Social,  $510.76 ,$560.94,$335.18,3,3.8%
+ORD-10201,07/25/2025,North America,Apparel,Email,$634.37,$631.77,$362.60,9,5.4%
+ORD-10202,2025-11-16,North America,Apparel,Organic,$592.88,$697.25,$356.09,7,3.8%
+ORD-10203,2025-03-15,Europe,Beauty,Organic,$28.54,$31.22,$19.04,1,5.2%
+ORD-10204,18-Mar-2025,Europe,Home & Kitchen,Email,  $264.05 ,$281.20,$178.89,3,5.8%
+ORD-10205,2025-09-17,Latin America,Home & Kitchen,Social,$83.88,$90.77,$59.94,1,5.8%
+ORD-10206,2025-12-19,North America,Beauty,Email,"$1,688.81","$1,879.39","$1,023.35",11,7.0%
+ORD-10207,10/26/2025,Latin America,Apparel,Social,$480.12,$457.39,$290.28,3,6.8%
+ORD-10208,2025-04-08,North America,Beauty,Email,  $332.08 ,$361.02,$186.23,7,7.5%
+ORD-10209,2025-08-30, North America  ,Apparel,Paid Search,$689.47,$743.71,$408.08,9,N/A
+ORD-10210,30-Mar-2025,Latin America,Home & Kitchen,Email,"$1,668.64","$1,829.29","(1,040.72)",11,6.7%
+ORD-10211,2025-11-09,Latin America,Apparel,Paid Search,$578.79,$548.38,$412.50,5,3.2%
+ORD-10212,2025-05-28,Europe,Beauty,Email,  $644.79 ,$748.03,$428.63,8,3.0%
+ORD-10213,03/04/2025,Latin America,Beauty,Email,$212.39,$205.23,$136.53,3,3.6%
+ORD-10214,2025-08-15,Asia-Pacific,Beauty,Paid Search,$644.38,$619.47,$387.75,4,2.9%
+ORD-10215,2025-02-25,Europe,Apparel,Organic,"$1,914.78","$1,814.64",$982.03,11,1.4%
+ORD-10216,19-Jun-2025,Latin America,Electronics,Paid Search,  $184.04 ,$215.95,$90.67,1,6.4%
+ORD-10217,2025-09-01,Latin America,Apparel,Email,$419.70,$376.79,$275.98,6,6.4%
+ORD-10218,2025-04-29,North America,Apparel,Social,$536.70,$478.15,$362.69,3,7.6%
+ORD-10219,04/06/2025,Asia-Pacific,Electronics,Organic,$587.09,$535.54,$420.01,5,3.1%
+ORD-10220,2025-11-25, Latin America  ,Apparel,Social,  $271.96 ,$248.52,$134.31,5,4.6%
+ORD-10221,2025-05-12,Europe,Electronics,Email,$586.94,$649.85,$291.93,5,8.2%
+ORD-10222,27-Jul-2025,Latin America,Home & Kitchen,Organic,$941.04,$880.28,$459.19,7,3.4%
+ORD-10223,2025-05-08,North America,Home & Kitchen,Social,$388.21,$372.72,$209.24,4,5.7%
+ORD-10224,2025-10-21,North America,Home & Kitchen,Email,  $740.39 ,$799.87,$426.21,12,1.9%
+ORD-10225,12/18/2025,Asia-Pacific,Electronics,Email,$751.54,$710.76,(365.30),6,1.9%
+ORD-10226,2025-11-07,Asia-Pacific,Beauty,Social,"$1,410.62","$1,590.73",$924.95,9,6.6%
+ORD-10227,2025-11-02,North America,Beauty,Email,$352.19,$321.78,$237.29,2,8.6%
+ORD-10228,14-Apr-2025,Europe,Apparel,Email,  $866.06 ,$938.89,$557.37,9,N/A
+ORD-10229,2025-09-19,Latin America,Electronics,Social,$324.68,$330.21,$151.17,3,4.7%
+ORD-10230,2025-06-07,North America,Beauty,Email,$147.30,$155.18,$68.09,1,3.6%
+ORD-10231,02/02/2025, North America  ,Electronics,Social,$70.23,$65.59,$34.17,1,6.3%
+ORD-10232,2025-11-27,Latin America,Home & Kitchen,Social,"  $1,344.77 ","$1,549.22",$741.54,8,6.6%
+ORD-10233,2025-12-05,Europe,Home & Kitchen,Organic,$566.39,$565.21,$274.35,3,9.3%
+ORD-10234,02-Jan-2025,North America,Home & Kitchen,Social,"$1,570.89","$1,582.26",$867.77,11,2.6%
+ORD-10235,2025-08-24,Asia-Pacific,Apparel,Email,$717.94,$787.94,$344.95,4,7.8%
+ORD-10236,2025-08-03,North America,Apparel,Paid Search,  $77.90 ,$69.34,$47.63,2,6.8%
+ORD-10237,01/25/2025,Europe,Electronics,Social,$490.95,$464.04,$335.42,8,1.0%
+ORD-10238,2025-09-15,Asia-Pacific,Apparel,Email,"$1,224.50","$1,324.61",$657.04,10,3.2%
+ORD-10239,2025-03-15,Europe,Beauty,Email,$161.20,$187.73,$110.83,5,8.7%
+ORD-10240,17-Nov-2025,Latin America,Beauty,Organic,"  $1,081.12 ","$1,169.13",(715.88),6,3.4%
+ORD-10240,17-Nov-2025,Latin America,Beauty,Organic,"  $1,081.12 ","$1,169.13",(715.88),6,3.4%
+ORD-10241,2025-08-02,Latin America,Apparel,Email,$370.24,$385.56,$190.70,7,2.5%
+ORD-10242,2025-12-29, Europe  ,Beauty,Organic,$821.97,$826.04,$487.51,9,4.0%
+ORD-10243,05/11/2025,Europe,Home & Kitchen,Organic,"$1,314.55","$1,193.27",$848.72,8,2.2%
+ORD-10244,2025-05-18,Latin America,Electronics,Organic,  $628.73 ,$664.11,$396.91,4,2.5%
+ORD-10245,2025-04-17,Asia-Pacific,Home & Kitchen,Organic,$717.77,$838.80,$345.73,4,9.5%
+ORD-10246,03-Sep-2025,Europe,Apparel,Social,$459.00,$510.71,$253.73,4,5.3%
+ORD-10247,2025-07-03,Asia-Pacific,Home & Kitchen,Email,"$1,532.81","$1,563.16","$1,022.02",9,N/A
+ORD-10248,2025-06-13,Europe,Home & Kitchen,Email,  $207.76 ,$236.69,$135.07,7,0.6%
+ORD-10249,10/11/2025,Latin America,Home & Kitchen,Paid Search,$309.67,$307.80,$209.03,4,5.0%
+ORD-10250,2025-12-02,Asia-Pacific,Home & Kitchen,Social,"$1,557.66","$1,600.00",$771.70,12,7.7%
+ORD-10251,2025-03-28,Europe,Beauty,Paid Search,"$1,695.37","$1,978.79","$1,002.75",9,8.1%
+ORD-10252,08-Feb-2025,North America,Electronics,Social,  $490.64 ,$465.83,$314.47,3,0.6%
+ORD-10253,2025-09-16, Latin America  ,Home & Kitchen,Organic,"$1,291.38","$1,498.22",$899.37,10,6.4%
+ORD-10254,2025-01-09,North America,Beauty,Organic,$110.94,$106.77,$79.20,1,0.7%
+ORD-10255,12/24/2025,Latin America,Apparel,Organic,$220.19,$209.68,(135.93),2,2.8%
+ORD-10256,2025-07-01,Asia-Pacific,Beauty,Organic,"  $1,098.97 ","$1,118.42",$566.70,6,6.8%
+ORD-10257,2025-06-03,North America,Electronics,Organic,$600.01,$627.50,$279.10,7,0.6%
+ORD-10258,29-Mar-2025,North America,Beauty,Social,"$1,691.53","$1,775.70","$1,153.03",11,1.4%
+ORD-10259,2025-09-28,North America,Apparel,Paid Search,"$2,053.31","$2,099.82",$949.80,12,1.2%
+ORD-10260,2025-05-24,North America,Apparel,Email,  $183.53 ,$193.83,$119.87,1,6.9%
+ORD-10261,07/23/2025,North America,Home & Kitchen,Paid Search,$623.99,$705.36,$346.36,10,8.6%
+ORD-10262,2025-06-19,Latin America,Apparel,Organic,"$1,325.13","$1,303.61",$631.26,9,2.6%
+ORD-10263,2025-02-08,Asia-Pacific,Beauty,Email,$128.53,$143.32,$73.47,1,2.6%
+ORD-10264,11-Oct-2025, Latin America  ,Beauty,Paid Search,"  $1,324.70 ","$1,316.78",$872.30,11,3.2%
+ORD-10265,2025-05-07,North America,Electronics,Email,$257.52,$287.18,$126.61,3,4.0%
+ORD-10266,2025-07-04,North America,Electronics,Organic,$483.58,$536.00,$230.96,5,N/A
+ORD-10267,08/09/2025,Latin America,Beauty,Organic,$37.06,$38.77,$22.65,1,7.6%
+ORD-10268,2025-07-17,North America,Home & Kitchen,Social,"  $1,070.30 ","$1,174.60",$643.33,7,9.4%
+ORD-10269,2025-05-05,Europe,Beauty,Paid Search,$201.54,$193.58,$98.63,3,2.0%
+ORD-10270,22-May-2025,Latin America,Home & Kitchen,Social,$165.34,$192.33,(106.59),2,5.0%
+ORD-10271,2025-11-12,Europe,Beauty,Organic,$219.55,$255.70,$118.49,3,6.1%
+ORD-10272,2025-06-18,Latin America,Home & Kitchen,Social,"  $2,042.37 ","$1,880.69","$1,095.89",11,9.0%
+ORD-10273,04/13/2025,Latin America,Home & Kitchen,Paid Search,"$1,293.22","$1,251.11",$824.61,7,4.9%
+ORD-10274,2025-10-22,Europe,Home & Kitchen,Social,$795.86,$794.17,$382.61,5,5.6%
+ORD-10275,2025-10-31, Europe  ,Electronics,Social,$686.65,$768.57,$463.11,12,1.1%
+ORD-10276,29-Jul-2025,Latin America,Apparel,Email,  $257.80 ,$238.79,$145.46,4,3.9%
+ORD-10277,2025-08-18,Latin America,Beauty,Social,$253.59,$296.83,$162.16,9,7.8%
+ORD-10278,2025-11-01,North America,Electronics,Paid Search,"$1,470.35","$1,367.28",$904.89,11,5.6%
+ORD-10279,11/27/2025,Latin America,Home & Kitchen,Social,$47.54,$45.53,$27.95,2,5.2%
+ORD-10280,2025-10-25,Europe,Beauty,Email,  $698.56 ,$757.15,$444.58,7,1.9%
+ORD-10281,2025-01-13,Latin America,Electronics,Email,"$1,236.56","$1,120.02",$834.01,7,7.1%
+ORD-10282,28-Jun-2025,Asia-Pacific,Home & Kitchen,Social,$438.19,$431.39,$208.74,4,7.0%
+ORD-10283,2025-08-20,Asia-Pacific,Electronics,Email,$158.11,$144.60,$107.40,1,6.3%
+ORD-10284,2025-12-13,Europe,Apparel,Paid Search,  $440.13 ,$461.24,$311.96,9,2.6%
+ORD-10285,07/27/2025,Europe,Apparel,Social,$188.33,$200.43,(94.78),7,N/A
+ORD-10286,2025-07-19, North America  ,Apparel,Paid Search,$741.95,$832.93,$346.41,5,1.4%
+ORD-10287,2025-10-02,Europe,Home & Kitchen,Email,$395.47,$379.14,$270.07,4,5.2%
+ORD-10288,24-Nov-2025,Asia-Pacific,Beauty,Social,  $411.91 ,$405.98,$236.28,10,2.1%
+ORD-10289,2025-12-11,Asia-Pacific,Electronics,Paid Search,$250.80,$243.68,$125.26,6,6.7%
+ORD-10290,2025-09-19,Latin America,Beauty,Paid Search,$864.63,$809.06,$537.44,10,6.7%
+ORD-10291,11/27/2025,Europe,Apparel,Social,$227.85,$222.01,$130.28,5,1.0%
+ORD-10292,2025-07-03,North America,Beauty,Paid Search,  $635.83 ,$743.38,$372.89,4,5.0%
+ORD-10293,2025-12-17,Latin America,Beauty,Social,$400.79,$420.68,$266.48,8,2.5%
+ORD-10294,17-Jan-2025,Asia-Pacific,Apparel,Email,$459.49,$482.32,$302.61,3,5.0%
+ORD-10295,2025-09-19,North America,Electronics,Email,"$1,442.80","$1,428.46",$969.71,9,0.9%
+ORD-10296,2025-08-14,Europe,Beauty,Organic,"  $1,937.42 ","$2,141.63","$1,027.57",12,9.5%
+ORD-10297,08/19/2025, Asia-Pacific  ,Home & Kitchen,Organic,"$1,338.95","$1,225.43",$896.04,8,2.4%
+ORD-10298,2025-10-29,Asia-Pacific,Beauty,Paid Search,$453.91,$427.58,$229.62,10,1.0%
+ORD-10299,2025-06-29,Asia-Pacific,Apparel,Email,$853.95,$898.20,$603.87,12,5.1%
+ORD-10300,14-Dec-2025,North America,Apparel,Social,  $188.74 ,$215.19,(91.40),1,8.3%
+ORD-10301,2025-05-08,Europe,Home & Kitchen,Paid Search,$967.71,$892.86,$600.70,11,6.2%
+ORD-10302,2025-07-12,Latin America,Electronics,Organic,$760.36,$732.58,$534.39,7,3.8%
+ORD-10303,09/07/2025,Asia-Pacific,Electronics,Organic,"$2,223.85","$2,380.53","$1,419.41",12,8.2%
+ORD-10304,2025-10-01,Latin America,Apparel,Social,  $420.45 ,$410.72,$221.40,4,N/A
+ORD-10305,2025-03-08,Latin America,Home & Kitchen,Organic,$38.73,$43.19,$22.23,1,1.6%
+ORD-10306,22-Mar-2025,Latin America,Beauty,Organic,$391.93,$425.86,$190.33,7,6.3%
+ORD-10307,2025-03-23,Asia-Pacific,Electronics,Email,$179.23,$193.45,$112.06,5,1.0%
+ORD-10308,2025-11-17, Asia-Pacific  ,Apparel,Social,  $410.54 ,$373.00,$208.40,11,1.2%
+ORD-10309,10/31/2025,Europe,Beauty,Organic,$138.86,$156.24,$99.54,1,4.3%
+ORD-10310,2025-03-09,Latin America,Electronics,Paid Search,$259.05,$290.60,$123.79,7,3.8%
+ORD-10311,2025-06-03,Europe,Beauty,Paid Search,"$2,076.95","$1,916.73","$1,232.12",11,0.6%
+ORD-10312,29-Nov-2025,Europe,Beauty,Email,  $693.52 ,$765.98,$484.33,12,6.0%
+ORD-10313,2025-08-15,Europe,Electronics,Organic,$445.23,$470.55,$246.52,3,9.2%
+ORD-10314,2025-06-11,Europe,Apparel,Email,$397.69,$415.99,$243.39,11,6.0%
+ORD-10315,12/20/2025,North America,Home & Kitchen,Paid Search,"$1,115.67","$1,044.93",(620.06),9,6.3%
+ORD-10316,2025-05-03,Latin America,Beauty,Organic,  $423.72 ,$448.37,$251.11,4,9.3%
+ORD-10317,2025-07-04,Asia-Pacific,Apparel,Social,$927.05,$967.75,$460.42,10,4.7%
+ORD-10318,07-Feb-2025,North America,Electronics,Organic,$291.22,$336.88,$205.64,5,4.1%
+ORD-10319,2025-05-27, Latin America  ,Beauty,Social,$259.22,$269.92,$127.34,2,1.3%
+ORD-10320,2025-02-10,Europe,Apparel,Email,  $843.65 ,$935.58,$527.67,7,6.3%
+,,,,,,,,,
+Grand Total,,,,,"$216,606.33","$221,750.07","$124,957.21",2015,

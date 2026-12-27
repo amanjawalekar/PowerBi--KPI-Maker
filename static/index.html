@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PowerBI KPI Maker — Inspect, Define KPIs & Export .pbip</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div>
+        <h1>PowerBI KPI Maker</h1>
+        <p class="subtitle">Full-dataset CSV/Excel inspection • Guided KPI designer • Native <code>.pbip</code> export
+          <span class="hw-control" id="hwControl">
+            <span id="hwBadge" class="hw-badge hidden"></span>
+            <select id="computeModeSelect" class="compute-select" title="Choose whether to use NVIDIA GPU, multi-core CPU, or Auto">
+              <option value="auto">Auto (GPU if ready)</option>
+              <option value="gpu">NVIDIA GPU (CUDA)</option>
+              <option value="cpu">CPU Only (Multi-Core)</option>
+            </select>
+            <button type="button" id="installGpuBtn" class="hw-install-btn hidden" title="Automatically install the CUDA-matched CuPy wheel">Install CUDA</button>
+          </span>
+        </p>
+      </div>
+    </div>
+    <nav class="stepper" id="stepper" aria-label="Workflow steps">
+      <button class="step active" data-step="1"><span class="step-num">1</span><span class="step-lbl">Upload</span></button>
+      <button class="step" data-step="2" disabled><span class="step-num">2</span><span class="step-lbl">Inspect &amp; Clean</span></button>
+      <button class="step" data-step="3" disabled><span class="step-num">3</span><span class="step-lbl">Define KPIs</span></button>
+      <button class="step" data-step="4" disabled><span class="step-num">4</span><span class="step-lbl">Preview &amp; Export</span></button>
+      <button type="button" class="lic-btn" id="openLicenseBtn" title="License, Payment QR, About &amp; EULA">Activate Pro</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- STEP 1: UPLOAD -->
+    <section id="step-1" class="step-panel active">
+      <div class="hero-card">
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xltx,.xls" hidden />
+          <div class="drop-icon">📊</div>
+          <h2>Drop your CSV or Excel file here</h2>
+          <p class="muted">Supports <strong>.csv, .tsv, .xlsx, .xlsm</strong> — processed with streaming full-file scans so heavy datasets never lose a single row.</p>
+          <div class="btn-row center">
+            <button type="button" class="btn btn-primary" id="browseBtn">Choose File</button>
+          </div>
+          <div class="pill-row">
+            <span class="info-pill">100% Full-Dataset Scan</span>
+            <span class="info-pill">Zero Silent Truncation</span>
+            <span class="info-pill">Merged Cell &amp; Serial Date Handler</span>
+            <span class="info-pill">Total-Row Double-Count Guard</span>
+            <span class="info-pill">Reconciliation Audit Ledger</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Or try a realistic messy sample dataset</h3>
+            <p class="muted small">Both samples include title banners, formatting quirks, duplicates, errors, and Grand Total rows to test Stage 1 handling.</p>
+          </div>
+        </div>
+        <div id="sampleList" class="sample-grid"></div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="mini-card">
+          <h4>1. Understand &amp; Handle First</h4>
+          <p class="muted small">Automatically detects encoding, delimiter, Excel sheets, merged cells, formula caches, serial dates, error tokens, duplicates, and summary rows before touching a single KPI.</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. Ask What KPIs Should Show</h4>
+          <p class="muted small">Tailors questions to your exact columns. Pick goals, KPI formulas, target columns or custom targets, YoY/MoM comparisons, polarity, slicers, and describe intent in plain English.</p>
+        </div>
+        <div class="mini-card">
+          <h4>3. Export Real Power BI (.pbip)</h4>
+          <p class="muted small">Downloads a complete ZIP with <code>.pbip</code>, PBIR report pages, TMDL semantic model, Power Query M, DAX measures, DateTable, theme JSON, cleaned CSV &amp; audit report.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: INSPECT & CLEAN -->
+    <section id="step-2" class="step-panel">
+      <div class="panel-header">
+        <div>
+          <span class="badge badge-amber">Stage 1 of 3 • Data Understanding &amp; Handling</span>
+          <h2 id="inspectFilename">Dataset Inspection</h2>
+          <p class="muted small" id="inspectMeta"></p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="backToUploadBtn">← Upload Different File</button>
+          <button type="button" class="btn btn-primary" id="runCleanBtn">Clean &amp; Verify Dataset →</button>
+        </div>
+      </div>
+
+      <!-- About Your Dataset Briefing (right after loading) -->
+      <div class="brief-banner brief-load" id="datasetBriefBox">
+        <div class="brief-icon">📘</div>
+        <div>
+          <div class="brief-title">About Your Dataset</div>
+          <p id="datasetBriefText" class="brief-text"></p>
+        </div>
+      </div>
+
+      <!-- Score + Key Metrics -->
+      <div class="inspect-summary">
+        <div class="score-card">
+          <div class="score-ring" id="scoreRing"><span id="scoreVal">--</span></div>
+          <div>
+            <div class="score-label">Data Readiness</div>
+            <div class="muted small" id="scoreSub">Before cleaning</div>
+          </div>
+        </div>
+        <div class="metric-strip" id="inspectMetrics"></div>
+      </div>
+
+      <!-- Checklist + Issues -->
+      <div class="two-col">
+        <div class="card">
+          <h3>Data Handling Checklist (100% Full Scan)</h3>
+          <ul class="checklist" id="handlingChecklist"></ul>
+        </div>
+        <div class="card">
+          <h3>Issues Found &amp; Recommended Handling</h3>
+          <div id="issuesList" class="issues-list"></div>
+        </div>
+      </div>
+
+      <!-- Sheet & Header Override + Raw Preview -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Workbook Sheet &amp; Header Row Selection</h3>
+            <p class="muted small" id="headerReason"></p>
+          </div>
+          <div class="inline-controls">
+            <label id="sheetSelectWrap" class="hidden">Sheet
+              <select id="sheetSelect"></select>
+            </label>
+            <label>Header Row (1-based)
+              <input type="number" id="headerRowInput" min="1" max="50" value="1" />
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" id="reinspectBtn">Re-scan</button>
+          </div>
+        </div>
+        <div class="table-wrap compact">
+          <table id="rawPreviewTable"></table>
+        </div>
+      </div>
+
+      <!-- Purpose Selector (adapts cleaning rules BEFORE cleaning!) -->
+      <div class="card purpose-card">
+        <div class="card-head">
+          <div>
+            <h3>What are you using this dataset for?</h3>
+            <p class="muted small" id="purposeRecReason">Cleaning strictness, duplicate rules, contact checks &amp; missing-value defaults adapt automatically.</p>
+          </div>
+        </div>
+        <div id="purposeGrid" class="purpose-grid"></div>
+        <div id="purposeRuleNote" class="purpose-rule-note"></div>
+      </div>
+
+      <!-- Global Cleaning Rules -->
+      <div class="card">
+        <h3>Pre-Use Cleaning Rules</h3>
+        <div class="toggle-grid">
+          <label class="toggle-card">
+            <input type="checkbox" id="optExcludeSummary" checked />
+            <div><strong>Exclude Summary / Total rows</strong><span class="muted small">Prevents double-counting SUM KPIs (saved in excluded_rows.csv)</span></div>
+          </label>
+          <label class="toggle-card">
+            <input type="checkbox" id="optRemoveDupes" checked />
+            <div><strong>Remove exact duplicate rows</strong><span class="muted small">BLAKE2b full-row scan (saved in excluded_rows.csv for audit)</span></div>
+          </label>
+          <label class="toggle-card">
+            <input type="checkbox" id="optUnmerge" checked />
+            <div><strong>Unmerge &amp; fill-down Excel cells</strong><span class="muted small">Fixes vertically merged group cells that break Power BI filters</span></div>
+          </label>
+          <label class="toggle-card">
+            <input type="checkbox" id="optTrim" checked />
+            <div><strong>Trim whitespace &amp; invisible chars</strong><span class="muted small">Strips spaces, BOM, NBSP &amp; zero-width characters</span></div>
+          </label>
+          <label class="toggle-card">
+            <input type="checkbox" id="optNormalizeNulls" checked />
+            <div><strong>Normalize error &amp; null tokens</strong><span class="muted small">Converts N/A, null, -, #DIV/0!, #N/A to true nulls</span></div>
+          </label>
+          <label class="toggle-card">
+            <input type="checkbox" id="optStripCurrency" checked />
+            <div><strong>Parse formatted numbers (full precision)</strong><span class="muted small">Parses $, €, £, ₹, %, (500) &amp; EU decimals without rounding</span></div>
+          </label>
+          <div class="toggle-card" style="cursor:default;flex-direction:column;gap:6px">
+            <div><strong>Invalid Pincodes / Phones / Addresses / Emails</strong><span class="muted small">Never fabricates fake contact values!</span></div>
+            <select id="optInvalidContact" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px">
+              <option value="keep_and_flag" selected>Keep value &amp; add Status flag column (Recommended)</option>
+              <option value="null_invalid">Replace invalid / dummy values with null</option>
+              <option value="leave_as_is">Leave unchanged</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column-Level Schema & Cleaning Controls -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h3>Column Schema &amp; Type Controls</h3>
+            <p class="muted small">Review every column's detected semantic type, missing-value handling, and Power BI display name.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="columnRulesTable"></table>
+        </div>
+      </div>
+
+      <!-- Reconciliation Result (shown after cleaning) -->
+      <div class="card hidden" id="reconciliationCard">
+        <div class="card-head">
+          <div>
+            <span class="badge badge-green">Verified &amp; Reconciled ✓</span>
+            <h3>Data Reconciliation Ledger</h3>
+            <p class="muted small">Every single row and numeric sum verified before building KPIs.</p>
+          </div>
+          <div class="btn-row">
+            <a id="dlCleanedBtn" class="btn btn-secondary btn-sm" href="#">Download cleaned_data.csv</a>
+            <a id="dlExcludedBtn" class="btn btn-ghost btn-sm hidden" href="#">Download excluded_rows.csv</a>
+            <button type="button" class="btn btn-primary" id="proceedToKpiBtn">Next: Tell Us Your KPI Goals →</button>
+          </div>
+        </div>
+        <div class="brief-banner brief-clean" id="cleaningBriefBox">
+          <div class="brief-icon">🧹</div>
+          <div>
+            <div class="brief-title">What I Did During Cleaning</div>
+            <p id="cleaningBriefText" class="brief-text"></p>
+          </div>
+        </div>
+        <div id="reconciliationBody"></div>
+        <h4 class="subhead">Cleaning Audit Log</h4>
+        <ul id="cleaningLogList" class="audit-log"></ul>
+        <div class="card-head subhead">
+          <h4>Cleaned Data Preview (100% stored in SQLite)</h4>
+          <div class="inline-controls">
+            <button type="button" class="btn btn-ghost btn-sm" id="cleanPrevPage">← Prev</button>
+            <span id="cleanPageInfo" class="muted small"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="cleanNextPage">Next →</button>
+          </div>
+        </div>
+        <div class="table-wrap compact">
+          <table id="cleanedSampleTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: DEFINE KPIs -->
+    <section id="step-3" class="step-panel">
+      <div class="panel-header">
+        <div>
+          <span class="badge badge-amber">Stage 2 of 3 • Tell Us What Your KPI Should Show</span>
+          <h2>Design Your KPIs &amp; Dashboard Intent</h2>
+          <p class="muted small" id="kpiDomainMeta"></p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="backToCleanBtn">← Back to Cleaning</button>
+          <button type="button" class="btn btn-primary" id="buildDashboardBtn">Generate Live Preview →</button>
+        </div>
+      </div>
+
+      <!-- KPI Generation Briefing -->
+      <div class="brief-banner brief-kpi" id="kpiGenBriefBox">
+        <div class="brief-icon">🎯</div>
+        <div>
+          <div class="brief-title">KPIs Generated From Your Cleaned Data</div>
+          <p id="kpiGenBriefText" class="brief-text"></p>
+        </div>
+      </div>
+
+      <!-- What I Learned From Your Dataset -->
+      <div class="card insights-card" id="learnedInsightsCard">
+        <div class="card-head">
+          <div>
+            <span class="badge badge-info">Auto-Learned From 100% of Your Data</span>
+            <span class="badge badge-amber" id="computeUsedBadge" style="margin-left:6px"></span>
+            <h3>What I Discovered &amp; Why These KPIs Matter</h3>
+            <p class="muted small">Computed across every cleaned row using variance, target gaps, trends, pairwise correlations &amp; category driver power.</p>
+          </div>
+        </div>
+        <div id="learnedInsightsGrid" class="insights-grid"></div>
+        <div id="skippedColsRow" class="skipped-row hidden"></div>
+      </div>
+
+      <!-- Plain-English Intent Box -->
+      <div class="card intent-card">
+        <h3>Describe in your own words what you want your KPIs to show</h3>
+        <p class="muted small">Example: <em>"Show monthly revenue vs target, profit margin, top 5 regions, and alert on return rate"</em></p>
+        <div class="intent-row">
+          <input type="text" id="intentInput" placeholder="What should your KPI dashboard measure, compare, and break down?" />
+          <button type="button" class="btn btn-primary" id="applyIntentBtn">Apply My Request</button>
+        </div>
+        <div id="intentNotes" class="intent-notes hidden"></div>
+      </div>
+
+      <!-- Q1: Dashboard Goal -->
+      <div class="card">
+        <div class="q-header"><span class="q-num">Q1</span><div><h3 id="q1Title">What should this KPI dashboard help you decide or monitor?</h3><p class="muted small" id="q1Sub"></p></div></div>
+        <div id="goalCards" class="goal-grid"></div>
+      </div>
+
+      <!-- Q2: Select & Customize KPIs -->
+      <div class="card">
+        <div class="card-head">
+          <div class="q-header"><span class="q-num">Q2</span><div><h3>Which KPIs should be shown on your dashboard?</h3><p class="muted small">Toggle KPIs, rename them, pick target columns or enter fixed targets, set polarity &amp; YoY/MoM comparisons.</p></div></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="addCustomKpiBtn">+ Add Custom KPI / Ratio</button>
+        </div>
+        <div id="kpiList" class="kpi-editor-list"></div>
+      </div>
+
+      <!-- Custom KPI Modal -->
+      <div id="customKpiModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="customKpiTitle">
+        <div class="modal-card">
+          <div class="card-head">
+            <h3 id="customKpiTitle">Add Custom KPI</h3>
+            <button type="button" class="btn btn-ghost btn-sm" id="closeModalBtn">✕</button>
+          </div>
+          <div class="form-grid">
+            <label>KPI Name <input type="text" id="ckName" placeholder="e.g. Gross Margin %" /></label>
+            <label>Aggregation
+              <select id="ckAgg">
+                <option value="SUM">SUM (Total)</option>
+                <option value="AVG">AVERAGE</option>
+                <option value="RATIO">RATIO (Numerator ÷ Denominator)</option>
+                <option value="DISTINCTCOUNT">DISTINCTCOUNT (Unique)</option>
+                <option value="COUNT">COUNT (Rows)</option>
+                <option value="MIN">MIN</option>
+                <option value="MAX">MAX</option>
+              </select>
+            </label>
+            <label>Source / Numerator Column <select id="ckCol1"></select></label>
+            <label id="ckCol2Wrap" class="hidden">Denominator Column <select id="ckCol2"></select></label>
+            <label>Format
+              <select id="ckFmt">
+                <option value="currency">Currency ($)</option>
+                <option value="percentage">Percentage (%)</option>
+                <option value="integer">Whole Number</option>
+                <option value="number">Decimal Number</option>
+              </select>
+            </label>
+            <label>Polarity
+              <select id="ckPol">
+                <option value="higher_better">Higher is Better</option>
+                <option value="lower_better">Lower is Better</option>
+              </select>
+            </label>
+            <label>Fixed Target (optional) <input type="number" step="any" id="ckTarget" placeholder="e.g. 0.35 or 50000" /></label>
+            <label>Target Column (optional) <select id="ckTargetCol"></select></label>
+          </div>
+          <div class="btn-row end">
+            <button type="button" class="btn btn-ghost" id="cancelModalBtn">Cancel</button>
+            <button type="button" class="btn btn-primary" id="saveCustomKpiBtn">Add KPI</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 & Q4: Dimensions, Date Trend, Theme & Output -->
+      <div class="card">
+        <div class="q-header"><span class="q-num">Q3</span><div><h3>How should we slice, trend &amp; style your Power BI report?</h3><p class="muted small">Configure dates, breakdowns, slicers, theme palette, and project metadata.</p></div></div>
+        <div class="form-grid three">
+          <label>Project Name <input type="text" id="projectNameInput" value="KPI Executive Dashboard" /></label>
+          <label>Semantic Model Table Name <input type="text" id="tableNameInput" value="FactData" /></label>
+          <label>Primary Date Column <select id="dateColSelect"></select></label>
+          <label>Time Trend Grain
+            <select id="timeGrainSelect">
+              <option value="month">Monthly</option>
+              <option value="quarter">Quarterly</option>
+              <option value="year">Yearly</option>
+              <option value="week">Weekly</option>
+              <option value="day">Daily</option>
+            </select>
+          </label>
+          <label>Top N Categories <input type="number" id="topNInput" min="3" max="20" value="8" /></label>
+          <div class="checkbox-stack">
+            <label><input type="checkbox" id="includeDetailPage" checked /> Include Detail Explorer page</label>
+            <label><input type="checkbox" id="includeDateTable" checked /> Generate DAX DateTable + relationships</label>
+          </div>
+        </div>
+
+        <div class="two-col mt-16">
+          <div>
+            <h4>Breakdown Dimensions (Charts &amp; Table)</h4>
+            <div id="breakdownChips" class="chip-grid"></div>
+          </div>
+          <div>
+            <h4>Interactive Slicers (Filters)</h4>
+            <div id="slicerChips" class="chip-grid"></div>
+          </div>
+        </div>
+
+        <h4 class="mt-16">Power BI Theme Palette</h4>
+        <div id="themeCards" class="theme-grid"></div>
+      </div>
+    </section>
+
+    <!-- STEP 4: LIVE PREVIEW & EXPORT -->
+    <section id="step-4" class="step-panel">
+      <div class="panel-header">
+        <div>
+          <span class="badge badge-green">Stage 3 of 3 • Ready for Power BI Desktop</span>
+          <h2>Live KPI Preview &amp; Export</h2>
+          <p class="muted small">Every metric and chart below is computed directly in SQLite over 100% of your cleaned rows.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="backToKpiBtn">← Edit KPIs</button>
+          <a id="exportCsvBtn" class="btn btn-secondary" href="#">cleaned_data.csv</a>
+          <button type="button" class="btn btn-primary" id="exportPbipBtn">⬇ Export Power BI (.pbip ZIP)</button>
+        </div>
+      </div>
+
+      <!-- Simulated Power BI Canvas -->
+      <div id="dashboardCanvas" class="pbi-canvas">
+        <div class="pbi-header" id="pbiHeader">
+          <div>
+            <h3 id="pbiTitle">KPI Executive Dashboard</h3>
+            <span id="pbiSub" class="pbi-sub"></span>
+          </div>
+          <span id="pbiRowBadge" class="pbi-row-badge"></span>
+        </div>
+
+        <div id="pbiSlicers" class="pbi-slicers"></div>
+        <div id="pbiKpiRow" class="pbi-kpi-row"></div>
+
+        <!-- Auto-Generated Live Executive Insights (updates with every slicer!) -->
+        <div id="pbiInsightsPanel" class="pbi-insights">
+          <div class="pbi-insights-head">
+            <span class="badge badge-info">Auto-Insights</span>
+            <p id="pbiInsightsSummary" class="pbi-insights-summary"></p>
+          </div>
+          <div id="pbiInsightsCards" class="pbi-insights-grid"></div>
+          <div id="pbiInsightsActions" class="pbi-insights-actions"></div>
+        </div>
+
+        <div class="pbi-charts-top">
+          <div class="pbi-visual" id="trendVisual">
+            <h4 id="trendTitle">Trend Over Time</h4>
+            <div id="trendChart"></div>
+          </div>
+          <div class="pbi-visual" id="barVisual">
+            <h4 id="barTitle">Category Breakdown</h4>
+            <div id="barChart"></div>
+          </div>
+        </div>
+
+        <div class="pbi-charts-bot">
+          <div class="pbi-visual" id="donutVisual">
+            <h4 id="donutTitle">Share Distribution</h4>
+            <div id="donutChart"></div>
+          </div>
+          <div class="pbi-visual">
+            <div class="card-head">
+              <h4>Data Explorer (Full Filtered Dataset)</h4>
+              <div class="inline-controls">
+                <button type="button" class="btn btn-ghost btn-sm" id="tblPrevBtn">←</button>
+                <span id="tblPageInfo" class="muted small"></span>
+                <button type="button" class="btn btn-ghost btn-sm" id="tblNextBtn">→</button>
+              </div>
+            </div>
+            <div class="table-wrap compact">
+              <table id="previewDetailTable"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <h3>What's included in your exported <code>.pbip</code> ZIP</h3>
+        <div class="export-grid">
+          <div><strong><code>&lt;Project&gt;.pbip</code></strong><p class="muted small">Power BI Project entry file</p></div>
+          <div><strong><code>.Report/</code> (PBIR)</strong><p class="muted small">Report pages, visuals, slicers &amp; custom theme JSON</p></div>
+          <div><strong><code>.SemanticModel/</code> (TMDL)</strong><p class="muted small">Typed columns, Power Query M, DateTable, relationships &amp; <code>_Measures</code></p></div>
+          <div><strong><code>data/cleaned_data.csv</code></strong><p class="muted small">100% of cleaned rows at full numeric precision</p></div>
+          <div><strong><code>data/excluded_rows.csv</code></strong><p class="muted small">Audit trail of any excluded summary/duplicate rows</p></div>
+          <div><strong><code>docs/</code> &amp; <code>HOW_TO_OPEN.md</code></strong><p class="muted small">Reconciliation report, DAX/M copy-paste guide &amp; setup steps</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- License / Buy with QR / About / EULA Modal -->
+  <div id="licenseModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+    <div class="modal-card lic-modal-card">
+      <div class="card-head">
+        <div>
+          <h3 id="licenseModalTitle">PowerBI KPI Maker — License &amp; About</h3>
+          <p class="muted small" id="licSubline">100% offline processing — your datasets never leave your PC.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeLicModalBtn">✕</button>
+      </div>
+
+      <div class="lic-tabs">
+        <button type="button" class="lic-tab active" data-lictab="activate">License &amp; Buy</button>
+        <button type="button" class="lic-tab" data-lictab="about">About &amp; Support</button>
+        <button type="button" class="lic-tab" data-lictab="eula">EULA</button>
+      </div>
+
+      <div id="licTabActivate" class="lic-tab-body active">
+        <div id="licStatusBanner" class="lic-status-banner"></div>
+
+        <div class="lic-buy-grid">
+          <div class="lic-qr-box">
+            <img id="licQrImg" class="hidden" src="/api/license/qr" alt="Payment QR Code" />
+            <div id="licQrPlaceholder" class="qr-placeholder">
+              <div style="font-size:28px">📱</div>
+              <strong>Payment QR Code</strong>
+              <p class="muted small" style="margin:4px 0 0">Place your QR image at<br/><code>assets/payment_qr.png</code></p>
+            </div>
+            <div class="lic-price" id="licPriceLabel"></div>
+            <div class="upi-row hidden" id="upiRow">
+              <code id="licUpiId" class="upi-code"></code>
+              <button type="button" class="btn btn-secondary btn-sm" id="copyUpiBtn" style="padding:2px 7px;font-size:10.5px">Copy</button>
+            </div>
+          </div>
+
+          <div class="lic-steps-box">
+            <h4>How to Unlock Pro</h4>
+            <ol class="lic-ol">
+              <li>Scan the QR code and complete payment.</li>
+              <li>Fill your details below and click <strong>I Paid — Email Notification</strong> to notify <strong id="licSupportInline">aman.jawalekar@gmail.com</strong> (attach your payment screenshot!).</li>
+              <li>Paste the signed <code>PKPI-...</code> key you receive and click <strong>Activate Pro</strong>.</li>
+            </ol>
+
+            <div class="mid-row">
+              <div>
+                <div class="muted small">Your Machine ID</div>
+                <code id="licMachineId" class="mid-code">----</code>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="copyMidBtn">Copy ID</button>
+            </div>
+
+            <div class="notify-box">
+              <div class="notify-grid">
+                <input type="text" id="payBuyerName" placeholder="Your Name" />
+                <input type="email" id="payBuyerEmail" placeholder="Your Email (for key reply)" />
+              </div>
+              <input type="text" id="payUtrInput" placeholder="UPI Transaction ID / UTR (optional)" style="width:100%;margin-top:6px" />
+              <div class="btn-row" style="margin-top:8px">
+                <button type="button" class="btn btn-secondary btn-sm" id="notifyPaymentBtn">✉ I Paid — Email aman.jawalekar@gmail.com</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="copyNotifyBtn">Copy Email Text</button>
+              </div>
+            </div>
+
+            <label class="lic-key-label">License Key
+              <textarea id="licKeyInput" rows="3" placeholder="Paste your PKPI-... license key here"></textarea>
+            </label>
+            <div class="btn-row" style="margin-top:8px">
+              <button type="button" class="btn btn-primary" id="activateKeyBtn">Activate Pro</button>
+              <button type="button" class="btn btn-ghost btn-sm hidden" id="deactivateKeyBtn">Remove License</button>
+            </div>
+            <div id="licMsg" class="lic-msg hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="licTabAbout" class="lic-tab-body">
+        <div class="about-grid">
+          <div><strong>Product</strong><div class="muted" id="aboutProduct">PowerBI KPI Maker</div></div>
+          <div><strong>Version</strong><div class="muted" id="aboutVersion">1.0.0</div></div>
+          <div><strong>Seller</strong><div class="muted" id="aboutSeller">—</div></div>
+          <div><strong>Support</strong><div class="muted" id="aboutSupport">—</div></div>
+          <div><strong>Privacy</strong><div class="muted">100% offline local engine. Zero cloud uploads, zero telemetry.</div></div>
+          <div><strong>Formats</strong><div class="muted">CSV, TSV, Excel (.xlsx/.xlsm) → Power BI Project (.pbip / PBIR / TMDL)</div></div>
+        </div>
+      </div>
+
+      <div id="licTabEula" class="lic-tab-body">
+        <pre id="eulaText" class="eula-box">Loading End-User License Agreement...</pre>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay hidden" role="status" aria-live="polite">
+    <div class="progress-card">
+      <div class="progress-top">
+        <div>
+          <div class="progress-stage" id="loadingText">Processing full dataset...</div>
+          <div class="progress-detail" id="progressDetail">Preparing...</div>
+        </div>
+        <div class="progress-pct" id="progressPct">0%</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="progress-stats">
+        <span id="progressRows">0 rows</span>
+        <span id="progressElapsed">0.0s elapsed</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

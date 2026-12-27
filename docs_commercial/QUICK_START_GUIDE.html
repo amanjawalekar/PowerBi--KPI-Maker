@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PowerBI KPI Maker — Quick-Start Guide</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; color: #0f172a; max-width: 820px; margin: 36px auto; padding: 0 24px; line-height: 1.55; }
+    header { background: #111827; color: #fff; padding: 22px 26px; border-radius: 12px; border-bottom: 4px solid #f2c811; margin-bottom: 24px; }
+    header h1 { margin: 0 0 4px; font-size: 24px; }
+    header p { margin: 0; color: #cbd5e1; font-size: 13px; }
+    h2 { color: #1e3a5f; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; margin-top: 26px; font-size: 18px; }
+    .step { background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #f2c811; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+    code { background: #e2e8f0; padding: 1px 6px; border-radius: 4px; font-size: 12.5px; }
+    .note { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 12px 16px; border-radius: 8px; color: #065f46; font-size: 13px; margin-top: 20px; }
+    footer { margin-top: 34px; font-size: 12px; color: #64748b; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PowerBI KPI Maker — Customer Quick-Start Guide</h1>
+    <p>Version 1.0.0 &bull; 100% Offline Windows Desktop App &bull; Turn Raw CSV / Excel into Power BI (.pbip)</p>
+  </header>
+
+  <div class="note">
+    <strong>Privacy Guarantee:</strong> Everything runs locally on your computer. Your CSV, Excel, KPIs, and contact data never leave your PC.
+  </div>
+
+  <h2>1. Activating Your Pro License</h2>
+  <div class="step">
+    <ol>
+      <li>Launch <strong>PowerBI KPI Maker</strong> from your Desktop or Start Menu.</li>
+      <li>Click <strong>Activate Pro</strong> in the top-right corner.</li>
+      <li>Scan the payment QR code to complete your purchase.</li>
+      <li>Click <strong>Copy ID</strong> next to your <strong>Machine ID</strong>, fill in your name/email/UTR, and click <strong>I Paid — Email aman.jawalekar@gmail.com</strong> (attach your payment screenshot!).</li>
+      <li>Paste your signed <code>PKPI-...</code> license key and click <strong>Activate Pro</strong>.</li>
+    </ol>
+  </div>
+
+  <h2>2. 4-Step Dashboard Workflow</h2>
+  <div class="step"><strong>Step 1 — Upload:</strong> Drag and drop any <code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, or <code>.xlsm</code> file (even heavy multi-sheet workbooks). Live percentage progress shows exact bytes &amp; rows processed.</div>
+  <div class="step"><strong>Step 2 — Inspect &amp; Clean:</strong> Review the <em>About Your Dataset</em> briefing, pick your <strong>Dataset Purpose</strong> (Executive KPI, Financial Audit, CRM Contacts, Time-Series, Operations/SLA, or Modeling), check flagged pincodes/phones/addresses/emails/totals/duplicates, and click <strong>Clean &amp; Verify Dataset</strong>. Excluded rows are saved safely in <code>excluded_rows.csv</code>.</div>
+  <div class="step"><strong>Step 3 — Define KPIs:</strong> Review auto-learned insights (target gaps, momentum, ratios, top drivers), describe goals in plain English, add custom ratio KPIs, set targets &amp; polarity, and pick your Power BI theme.</div>
+  <div class="step"><strong>Step 4 — Preview &amp; Export:</strong> Cross-filter your live preview with slicers, read automatic <em>Executive Insights</em>, and click <strong>Export Power BI (.pbip ZIP)</strong>.</div>
+
+  <h2>3. Opening Your Export in Power BI Desktop</h2>
+  <div class="step">
+    <ol>
+      <li>Extract the entire downloaded <code>.zip</code> into a folder (e.g., <code>C:\PowerBI\MyDashboard</code>).</li>
+      <li>In Power BI Desktop, go to <strong>File &rarr; Options &rarr; Preview features</strong> and ensure <strong>Power BI Project (.pbip)</strong>, <strong>TMDL</strong>, and <strong>PBIR</strong> are enabled (first time only).</li>
+      <li>Double-click <code>&lt;Project&gt;.pbip</code>.</li>
+      <li>Click <strong>Transform data &rarr; Edit parameters</strong> and set <code>DataFilePath</code> to your extracted <code>data\cleaned_data.csv</code>. Click <strong>Close &amp; Apply &rarr; Refresh</strong>.</li>
+    </ol>
+  </div>
+
+  <footer>PowerBI KPI Maker v1.0.0 &bull; Support: aman.jawalekar@gmail.com &bull; You may print this page to PDF via Ctrl+P.</footer>
+</body>
+</html>
